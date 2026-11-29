@@ -92,7 +92,7 @@
   };
   var clamp = A.clamp;
   A.tri3d = function (cv, b, phEls, compact) {
-    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2), t0 = performance.now();
+    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = A.dpr(), t0 = performance.now();
     var names = b.sommets || [], centre = b.centre || '', SEG = 18;
     var V = [0, 1, 2].map(function (i) { var a = i / 3 * Math.PI * 2 - Math.PI / 2; return [Math.cos(a), 0, Math.sin(a)]; });
     var COL = ['242,196,109', '95,225,217', '255,122,107'];
@@ -179,7 +179,7 @@
      La rosace tourne très lentement et son plan oscille un peu ; les 2 bourses sont de petits arcs de cercle extérieurs
      qui relient deux nœuds voisins du rond et clignotent doucement. */
   A.arch3d = function (cv) {
-    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2), t0 = performance.now();
+    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = A.dpr(), t0 = performance.now();
     var gold = '242,196,109', cyan = '95,225,217', pink = '255,184,203', turn = Math.PI * 2;
     var RING = 10, ATELIERS = 8;
     var BOURSES = [[1, 2], [6, 7]];   /* paires de nœuds du rond reliées par un arc extérieur */

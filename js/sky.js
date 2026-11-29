@@ -7,7 +7,39 @@
 
   var cv, ctx, W = 0, H = 0, DPR = 1, SX = 1, SY = 1, MIN = 800;
   var TER = [], PARIS = null, N = 0;
-  var landClean, grat, gratD, sphere = { type: 'Sphere' };
+  var landClean, landLOD = [], grat, gratD, sphere = { type: 'Sphere' };
+  /* P20 : niveaux de détail des terres. Le trait 50m compte ~60 000 sommets, reprojetés à chaque image quand le globe tourne ;
+     quand le globe est petit à l'écran, on dessine une version simplifiée (Douglas-Peucker) dont l'écart reste sous ~0,35 pixel
+     physique : la silhouette est identique à l'œil, le calcul est 3 à 10 fois plus léger. */
+  function dpRing(ring, tol) {
+    var n = ring.length; if (n < 5) return ring;
+    var lat = 0; for (var i = 0; i < n; i++) lat += ring[i][1]; var kx = Math.cos(lat / n * Math.PI / 180), t2 = tol * tol;
+    var keep = new Uint8Array(n); keep[0] = keep[n - 1] = 1; var st = [0, n - 1];
+    while (st.length) {
+      var b = st.pop(), a = st.pop(), ax = ring[a][0] * kx, ay = ring[a][1], bx = ring[b][0] * kx, by = ring[b][1], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, dm = -1, im = -1;
+      for (var j = a + 1; j < b; j++) {
+        var px = ring[j][0] * kx - ax, py = ring[j][1] - ay, d;
+        if (L > 0) { var u = (px * dx + py * dy) / L; u = u < 0 ? 0 : u > 1 ? 1 : u; var qx = px - u * dx, qy = py - u * dy; d = qx * qx + qy * qy; } else d = px * px + py * py;
+        if (d > dm) { dm = d; im = j; }
+      }
+      if (dm > t2) { keep[im] = 1; st.push(a, im, im, b); }
+    }
+    var out = []; for (var k = 0; k < n; k++) if (keep[k]) out.push(ring[k]); return out;
+  }
+  function simplifyLand(g, tol) {
+    var polys = [];
+    g.coordinates.forEach(function (rings) {
+      var outer = dpRing(rings[0], tol); if (outer.length < 4) return;
+      var r2 = [outer]; for (var i = 1; i < rings.length; i++) { var h = dpRing(rings[i], tol); if (h.length >= 4) r2.push(h); }
+      polys.push(r2);
+    });
+    return { type: 'MultiPolygon', coordinates: polys };
+  }
+  function landFor(r) {
+    var degPx = 57.2958 / Math.max(1, r * SX), best = landClean;
+    for (var i = 0; i < landLOD.length; i++) if (landLOD[i].tol <= .5 * degPx) best = landLOD[i].g;
+    return best;
+  }
 
   /* ----------------------------- état caméra ----------------------------- */
   var KEYS = ['lon', 'lat', 'k', 'morph', 'stars', 'earth', 'hl', 'net', 'mat', 'hub', 'tx', 'ty', 'paris', 'lbl', 'spin', 'neb', 'link', 'pro', 'bg', 'mnt'];
@@ -302,7 +334,7 @@
   }
 
   /* ------------------------- Terre (cache bitmap) ------------------------ */
-  var slow = 0, DPRcap = 2, ecv, ectx, lastKey = '', lastMoveT = 0, lastCam = '', movingPrev = false, lastDraw = 0, lastScroll = -1;
+  var slow = 0, DPRcap = A.lowEnd ? 1.5 : 2, ecv, ectx, lastKey = '', lastMoveT = 0, lastCam = '', movingPrev = false, lastDraw = 0, lastScroll = -1;
   function drawEarthCache() {
     var e = ectx, path = d3.geoPath(proj, e), r = proj.scale(), cx = W * cam.tx, cy = H * cam.ty, m = cam.morph;
     e.setTransform(SX, 0, 0, SY, 0, 0); e.clearRect(0, 0, W, H); e.globalCompositeOperation = 'source-over'; e.globalAlpha = 1;
@@ -329,7 +361,7 @@
       e.strokeStyle = 'rgba(80,230,225,' + (.36 * pr) + ')'; e.lineWidth = .6; e.beginPath(); path(gratD); e.stroke();
     }
     /* terres */
-    var land = landClean;
+    var land = landFor(r);
     e.beginPath(); path(land);
     e.fillStyle = pr > .01 ? 'rgba(' + Math.round(33 - 21 * pr) + ',' + Math.round(65 + 15 * pr) + ',' + Math.round(112 - 20 * pr) + ',' + (1 - .55 * pr) + ')' : 'rgb(33,65,112)'; e.fill();
     if (mn > .01) {
@@ -399,7 +431,12 @@
     var a = ((p1[0] - p0[0]) * (v2 - v0) - (p2[0] - p0[0]) * (v1 - v0)) / den, c = ((p2[0] - p0[0]) * (u1 - u0) - (p1[0] - p0[0]) * (u2 - u0)) / den, e = p0[0] - a * u0 - c * v0;
     var b = ((p1[1] - p0[1]) * (v2 - v0) - (p2[1] - p0[1]) * (v1 - v0)) / den, d = ((p2[1] - p0[1]) * (u1 - u0) - (p1[1] - p0[1]) * (u2 - u0)) / den, f = p0[1] - b * u0 - d * v0;
     x.save(); x.beginPath(); x.moveTo(q0[0], q0[1]); x.lineTo(q1[0], q1[1]); x.lineTo(q2[0], q2[1]); x.closePath(); x.clip();
-    x.transform(a, b, c, d, e, f); x.drawImage(img, 0, 0); x.restore();
+    /* P20 : on ne dessine que le morceau de texture couvert par le triangle (+ marge), et non l'image entière : rendu identique (le découpage
+       est le même), coût de remplissage divisé par ~N² — c'est ce qui rend le prédiagnostic fluide sur une petite machine */
+    var mg = 3 + .25 * Math.max(Math.abs(u1 - u0), Math.abs(u2 - u0), Math.abs(v1 - v0), Math.abs(v2 - v0));
+    var su = Math.max(0, Math.min(u0, u1, u2) - mg), sv = Math.max(0, Math.min(v0, v1, v2) - mg), W2 = img.width, H2 = img.height;
+    var eu = Math.min(W2, Math.max(u0, u1, u2) + mg), ev = Math.min(H2, Math.max(v0, v1, v2) + mg);
+    x.transform(a, b, c, d, e, f); if (eu > su && ev > sv) x.drawImage(img, su, sv, eu - su, ev - sv, su, sv, eu - su, ev - sv); x.restore();
   }
   function obIsland(idx, alpha, time, ox, oy, sc) {
     var m = mntFor(idx); if (!m || alpha < .005) return;
@@ -407,23 +444,26 @@
     var mob = A.isMobile(), S = (mob ? Math.min(W * .74, H * .36) : Math.min(W * .31, H * .6)) * sc, cx = mob ? W * .5 : W * .29, cy = mob ? H * .27 : H * .55;
     if (!obCv) { obCv = document.createElement('canvas'); obX = obCv.getContext('2d'); }
     if (obCv.width !== cv.width || obCv.height !== cv.height) { obCv.width = cv.width; obCv.height = cv.height; }
-    var x = obX; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, obCv.width, obCv.height); x.setTransform(SX, 0, 0, SY, 0, 0); x.imageSmoothingEnabled = true;
+    /* P20 : on ne travaille que dans le cadre de l'île (±S autour de son centre) au lieu de tout l'écran : même image, beaucoup moins de pixels */
+    var bx0 = Math.max(0, Math.floor((cx + ox - S) * SX)), by0 = Math.max(0, Math.floor((cy + oy - S) * SY)), bx1 = Math.min(obCv.width, Math.ceil((cx + ox + S) * SX)), by1 = Math.min(obCv.height, Math.ceil((cy + oy + S) * SY));
+    if (bx1 <= bx0 || by1 <= by0) return;
+    var x = obX; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(bx0, by0, bx1 - bx0, by1 - by0); x.setTransform(SX, 0, 0, SY, 0, 0); x.imageSmoothingEnabled = true;
     var yaw = A.reduced ? .5 : time * .1 + idx, elev = Math.PI / 4, base = { cx: cx, cy: cy, S: S, yaw: yaw, elev: elev, ox: ox, oy: oy, lift: 0 };
     tex.src = tex.img;
     /* tranche : quelques couches sombres empilées sous le dessus */
     var th = S * .022; tex.src = tex.dark;
     for (var k = 4; k >= 1; k--) obMesh(x, tex, 6, Object.assign({}, base, { lift: -th * k / 4 }));
-    tex.src = tex.img; obMesh(x, tex, 18, Object.assign({}, base, { lift: th * .15 }));
+    tex.src = tex.img; obMesh(x, tex, 14, Object.assign({}, base, { lift: th * .15 }));
     /* ombrage : côté lointain fondu dans le bleu, côté proche très légèrement assombri */
     x.globalCompositeOperation = 'source-atop';
     var top = cy - S * .5, bot = cy + S * .5, g = x.createLinearGradient(0, top, 0, bot);
     g.addColorStop(0, 'rgba(36,70,110,.5)'); g.addColorStop(.45, 'rgba(36,70,110,0)'); g.addColorStop(1, 'rgba(2,10,28,.22)');
-    x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+    x.fillStyle = g; x.fillRect(bx0 / SX, by0 / SY, (bx1 - bx0) / SX, (by1 - by0) / SY); x.globalCompositeOperation = 'source-over';
     /* ombre portée sous l'île */
     ctx.save(); ctx.globalAlpha = alpha * .55; var sg = ctx.createRadialGradient(cx + ox, cy + oy + S * .06, 0, cx + ox, cy + oy + S * .06, S * .62);
     sg.addColorStop(0, 'rgba(4,12,30,.55)'); sg.addColorStop(1, 'rgba(4,12,30,0)');
     ctx.translate(cx + ox, cy + oy + S * .06); ctx.scale(1, .5); ctx.translate(-(cx + ox), -(cy + oy + S * .06)); ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx + ox, cy + oy + S * .06, S * .62, 0, TAU); ctx.fill(); ctx.restore();
-    ctx.save(); ctx.globalAlpha = alpha; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(obCv, 0, 0); ctx.restore();
+    ctx.save(); ctx.globalAlpha = alpha; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(obCv, bx0, by0, bx1 - bx0, by1 - by0, bx0, by0, bx1 - bx0, by1 - by0); ctx.restore();
     ctx.setTransform(SX, 0, 0, SY, 0, 0);
   }
   function drawOblique(time) {
@@ -703,7 +743,10 @@
     /* image fixe : 30 i/s suffisent (scintillement, particules) ; plein débit dès que quelque chose bouge */
     var active = springOn || Sky.fast || cam.spin > .05 || mode === 'travel' || Math.abs(Sky.scrollY - lastScroll) > .4 || movingPrev || Math.abs(cam.lon - target.lon) > .02 || Math.abs(Math.log(cam.k / target.k)) > .002 || Math.abs(cam.morph - target.morph) > .002 || focusAmt > 0 && focusAmt < .99 || Math.abs(cam.hl - target.hl) > .01 || Math.abs(cam.net - target.net) > .005 || Math.abs(cam.hub - target.hub) > .005;
     if (!active && now - lastDraw < 30) return;
-    if (active && dt > .0 && !A.reduced) { slow = slow * .96 + ((now - lastDraw) > 34 ? 1 : 0) * .04; if (slow > .55 && DPRcap > 1) { DPRcap = 1; slow = 0; resize(); } }
+    /* P20 : sous une fenêtre ouverte (globe flouté à l'arrière-plan), la seule rotation lente du globe est rendue à 30 i/s ;
+       pendant un voyage de caméra ou un défilement, plein débit. P21 : idem sur machine lente (image > 12 ms) : 30 i/s réguliers plutôt que saccadés */
+    if (active && now - lastDraw < 30 && mode !== 'travel' && !springOn && !Sky.fast && (document.body.classList.contains('dp-open') || Sky.stats.ms > 12) && Math.abs(Sky.scrollY - lastScroll) <= .4) return;
+    if (active && dt > .0 && !A.reduced) { slow = slow * .96 + ((now - lastDraw) > 34 ? 1 : 0) * .04; if (slow > .55 && DPRcap > 1) { DPRcap = DPRcap > 1.5 ? 1.5 : 1; slow = 0; resize(); } }   /* P20 : palier 2 -> 1,5 -> 1 (au lieu de 2 -> 1) */
     lastDraw = now; lastScroll = Sky.scrollY;
     last = now; tAcc += dt; dtDraw = dt;
     step(dt);
@@ -774,6 +817,7 @@
     ecv = document.createElement('canvas'); ectx = ecv.getContext('2d');
     TER = window.TERRITOIRES || []; N = TER.length; PARIS = window.PARIS || { nom: 'Paris', lat: 48.84, lon: 2.38 };
     landClean = cleanLand(topojson.feature(window.LAND_50M, window.LAND_50M.objects.land)); snapTerritories(landClean);
+    landLOD = [.01, .025, .06, .15].map(function (tol) { return { tol: tol, g: simplifyLand(landClean, tol) }; });
     grat = d3.geoGraticule10(); gratD = d3.geoGraticule().step([7.5, 7.5]).precision(3)();
     buildNetwork(); resize();
     /* fin de glisser : la vue libre est relâchée tout de suite (la dérive reprend, amortie) */

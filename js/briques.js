@@ -54,44 +54,36 @@
   /* Brique 1 : très simple, un grand bouton vers le pré-diagnostic */
   Pn.custom['brique1'] = function (def) {
     var c = A.chap('brique1'), sp = c.special || {}, m = String((c.blocs[0] || {}).md || '');
-    var parts = m.split(/\.\s+(.*)/s), head = (parts[0] || '') + '.', rest = parts[1] || '';
-    var en = sp.entretiens || {}, as = sp.art_societe || {}, rg = sp.rappels || {};
+    var en = sp.entretiens || {}, rv = sp.revision || {}, rg = sp.rappels || {};
     return { title: def.titre, kicker: def.kicker, html: '<div class="ed ed-b1"><p class="ed-lead">' + esc(c.chapo || '') + '</p>' +
-      '<h3 class="ed-h">' + esc(head) + '</h3><div class="ed-p">' + md(rest) + '</div>' +
-      '<div class="b1-prose">' + (rg.titre ? '<h4 class="ed-h4">' + esc(rg.titre) + '</h4><p>' + esc(rg.texte) + '</p>' : '') +
+      '<div class="ed-p">' + md(m) + '</div>' +
+      '<div class="b1-prose">' + (rg.titre ? '<h4 class="ed-h4">' + esc(rg.titre) + '</h4><p>' + esc(rg.texte) +
+        (A.safeUrl(rg.url) ? ' <a class="jr-a" href="' + esc(A.safeUrl(rg.url)) + '" target="_blank" rel="noopener">' + esc(String(rg.url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')) + '</a>' : '') + '</p>' : '') +
+      (rv.titre ? '<h4 class="ed-h4">' + esc(rv.titre) + '</h4>' + (rv.paragraphes || []).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') : '') +
       '<h4 class="ed-h4">' + esc(en.titre) + '</h4><p>' + esc(en.texte) + '</p>' +
-      '<h4 class="ed-h4">' + esc(as.titre) + '</h4><p>' + esc(as.texte) + '</p></div>' +
-      '<p class="ed-note">' + esc(sp.distance) + '</p><p class="ed-note b1-terr">' + esc(sp.territoires_note) + '</p>' +
-      '<p class="ed-cta-row"><button type="button" class="ed-cta" data-prediag>Voir notre pré-diagnostic</button></p></div>' };
+      '</div>' +
+      '<p class="ed-cta-row"><button type="button" class="ed-cta" data-prediag>Voir notre prédiagnostic</button></p></div>' };
   };
 
   /* Brique 2 : Retex et reco */
   function retexHtml() {
-    var h = '<div class="ed pp-ed"><p>Les Retex de Metis (2021, 2022, 2023, puis Diapason Océan 2024-2025) sont la matière de départ : nous gardons leurs trois temps (intentions initiales, mise en œuvre réelle, perspectives) et les élargissons à dix dimensions. Ces documents sont internes au Fonds Metis ; le public en ligne est le <a class="retex-a" href="https://metis.afd.fr/wp-content/uploads/2024/12/Metis_Bilan-2021-23.pdf" target="_blank" rel="noopener">Bilan d\'activité 2021-2023</a> (metis.afd.fr).</p>' +
-      '<h4 class="ed-h4">Ce que ces Retex nous apprennent</h4><ul class="ed-bul">' +
-      '<li>Il n\'a pas toujours été possible d\'interroger la population (Retex 2022-2023).</li>' +
-      '<li>Le Retex 2024-2025 n\'a interrogé que 5 participants sur 44 personnes : nous corrigeons ce déséquilibre en laissant une place aux participants parmi les tiers interrogés.</li>' +
-      '<li>Aucun outil pour financer la culture dans les agences AFD ; la rupture « post-projet » est probable.</li>' +
-      '<li>La diffusion est le maillon sous-dimensionné de l\'ingénierie Metis.</li></ul></div>';
-    return h;
+    return '<div class="ed pp-ed"><p>Les Retex de Metis (2021, 2022, 2023, puis Diapason Océan 2024-2025) seront parmi la matière de départ : nous gardons leurs trois temps (intentions initiales, mise en œuvre réelle, perspectives).</p></div>';
   }
   Pn.custom['brique2'] = function (def) {
     var c = A.chap('brique2'), B = c.blocs;
     var sp1 = (A.chap('brique1').special || {});
     var intro = md(B[0].md);
-    var chain = '<ol class="chain" aria-label="Chaîne documentaire"><li>Grille d\'analyse</li><li>Entretiens</li><li>Comptes rendus d\'entretien</li><li class="to">Évaluation des impacts</li></ol>';
     var enq = '<section class="ed-card"><h3 class="ed-h">Construire le Retex</h3><h4 class="ed-h5">Mener l\'enquête</h4><div class="ed-p">' + md(stripHead(B[4].md)) + '</div>' +
-      A.renderBlocks([B[5]]) + '<p class="ed-note">' + esc(sp1.distance || '') + '</p><div class="ed-p">' + md(B[6].md) + '</div><div class="ed-btns">' +
+      A.renderBlocks([B[5]]) + '<div class="ed-p">' + md(B[6].md) + '</div><div class="ed-btns">' +
       btn('Brouillon de grille d\'analyse', 'data-pop="grille"') + btn('Brouillon de grilles d\'entretien par type d\'acteur', 'data-pop="guides"') + '</div></section>';
-    var obj = '<div class="ed-p ed-obj"><h4 class="ed-h4">Objectivation</h4>' + B[10].items.map(function (it) { return '<p><b>' + esc(it.titre) + '.</b> ' + esc(it.texte) + '</p>'; }).join('') + '</div>';
-    var imp = '<section class="ed-card"><h3 class="ed-h">Évaluation des impacts et recommandations</h3><div class="ed-p">' + md(stripHead(B[7].md)) + '</div>' + obj +
-      '<h4 class="ed-h5">Recommandations et analyse critique de l\'ingénierie Metis</h4><div class="ed-p">' + md(stripHead(B[12].md)) + '</div>' +
-      '<div class="ed-btns">' + btn('Approches des impacts', 'data-pop="approches"') + btn('Indicateurs', 'data-pop="indicateurs"') + '</div></section>';
+    var imp = '<section class="ed-card"><h3 class="ed-h">Évaluation des impacts et recommandations</h3><div class="ed-p">' + md(stripHead(B[7].md)) + '</div>' +
+      '<div class="ed-p">' + md(stripHead(B[12].md)) + '</div>' +
+      '<div class="ed-btns">' + btn('Différentes approches des impacts', 'data-pop="approches"') + btn('Indicateurs', 'data-pop="indicateurs"') + '</div></section>';
     var lim = '<section class="ed-sec">' + A.renderBlocks([B[11]]) + '</section>';
     var retex = '<section class="ed-card ed-retex"><h3 class="ed-h">Le point sur les Retex passés</h3>' + retexHtml().replace('ed pp-ed', 'ed-in') + '</section>';
     /* à chaque ouverture, la fenêtre démarre en haut (l'activation des blocs ne doit pas la faire défiler) */
     return { title: def.titre, kicker: def.kicker, after: function (body) { body.scrollTop = 0; setTimeout(function () { if (body.isConnected && !body.dataset.touched) body.scrollTop = 0; }, 450); },
-      html: '<div class="ed"><div class="ed-p">' + intro + '</div>' + enq + '<div class="ed-chainbox">' + chain + '</div>' + imp + lim + retex + '</div>' };
+      html: '<div class="ed"><div class="ed-p">' + intro + '</div>' + enq + imp + lim + retex + '</div>' };
   };
 
   /* Brique 3 : quatre cartes horizontales à accordéon */
@@ -102,19 +94,18 @@
       return '<button type="button" class="b3-card b3-rep" data-pop="' + pop + '"><h3>' + esc(titre) + '</h3></button>';
     }
     var coupon = '<article class="b3-coupon" aria-label="Offre supplémentaire"><div class="cp-main"><h3>Plateforme web</h3>' +
-      '<p class="cp-s">Fonctionnelle pendant 1 an, co-construite avec les acteurs du projet, les artistes et les collaborateurs de Metis.</p></div>' +
+      '<p class="cp-s">En complément du PowerPoint, il est proposé le développement d\'une plateforme web, fonctionnelle pendant 1 an dans le cadre de ce contrat, coconstruite avec les acteurs du projet, les artistes et les collaborateurs de Metis. Elle valorise les processus artistiques, leur donne une dimension symbolique transversale, et pourrait être conçue comme un processus participatif. Au-delà, reprise par Metis ou prolongation à convenir.</p></div>' +
       '<div class="cp-stub"><button type="button" class="cp-btn" data-matrix>Enter the Matrix</button></div></article>';
     var html = '<div class="ed ed-b3"><div class="b3-grid">' +
       card('b3rapport', 'Un rapport d\'une centaine de pages') + coupon +
-      '</div><p class="b3-line">Disponibilité pour la restitution à Paris.</p></div>';
+      '</div><p class="b3-line">Disponibilité pour une restitution élargie à Paris et présentation de la plateforme.</p></div>';
     return { title: def.titre, kicker: def.kicker, wide: true, html: html };
   };
   function b3Popup(kind) {
     var c = A.chap('brique3'), cards = c.blocs[0].items, plat = cards.filter(function (x) { return /Plateforme/.test(x.titre); })[0] || {};
     if (kind === 'b3rapport') return pp.show('Un rapport d\'une centaine de pages', '<div class="ed pp-ed"><p>' + esc(cards[0].texte) + '</p><p><b>' + esc(cards[1].titre) + '.</b> ' + esc(cards[1].texte) + '</p>' +
       '<p><b>Langues.</b> ' + esc(cards[4].texte) + '</p></div>');
-    return pp.show('Restitution élargie à Paris et présentation de la plateforme', '<div class="ed pp-ed"><p>Restitution du diagnostic à Metis et à la FDNC, puis de l\'étude complète.</p><p>' + esc(cards[5].texte) + '</p>' +
-      '<p><b>La plateforme.</b> ' + esc(plat.texte || '') + '</p>' + md(c.blocs[1].md) + '</div>');
+    return pp.show('Disponibilité pour une restitution élargie à Paris et présentation de la plateforme', '<div class="ed pp-ed"><p><b>Plateforme web.</b> En complément du PowerPoint, il est proposé le développement d\'une plateforme web, fonctionnelle pendant 1 an dans le cadre de ce contrat, coconstruite avec les acteurs du projet, les artistes et les collaborateurs de Metis. Elle valorise les processus artistiques, leur donne une dimension symbolique transversale, et pourrait être conçue comme un processus participatif. Au-delà, reprise par Metis ou prolongation à convenir.</p></div>');
   }
 
   /* ------------------------------ interactions --------------------------- */
@@ -138,7 +129,7 @@
       if (k === 'grille' || k === 'guides') return annexe(k);
       if (k === 'retex') return pp.show('Retex passés', retexHtml());
       if (k === 'b3rapport' || k === 'b3paris') return b3Popup(k);
-      if (k === 'approches') return pp.show('Approches des impacts', '<div class="ed pp-ed">' + simpleList(c.blocs[8]) + '</div>');
+      if (k === 'approches') return pp.show('Différentes approches des impacts', '<div class="ed pp-ed">' + simpleList(c.blocs[8]) + '</div>');
       if (k === 'indicateurs') return pp.show('Indicateurs', '<div class="ed pp-ed">' + simpleList(c.blocs[9]) + '</div>');
     }
     if (e.target.closest('[data-prediag]') && A.pd) { e.preventDefault(); A.pd.start(); return; }

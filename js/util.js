@@ -65,6 +65,10 @@
     return out.join('');
   };
 
+  /* P20 : petite machine (≤ 4 cœurs ou ≤ 4 Go annoncés) : les canvas démarrent à une densité de 1,5 au lieu de 2 sur écran Retina
+     (différence invisible sur des fonds étoilés et des tracés lumineux, ~45 % de pixels en moins à calculer) */
+  A.lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  A.dpr = function () { return Math.min(window.devicePixelRatio || 1, A.lowEnd ? 1.5 : 2); };
   A.clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   A.lerp = function (a, b, t) { return a + (b - a) * t; };
   A.smooth = function (t) { t = A.clamp(t, 0, 1); return t * t * (3 - 2 * t); };

@@ -29,9 +29,9 @@
   /* ----------------------- séquence d'ouverture ------------------------ */
   function intro() {
     var as = chap('art-societe'), pro = chap('prologue');
-    var title = 'Les arts et les sociétés d’Outre-mer', quote = '« Étudier les liens entre l’art et les sociétés d’Outre-mer et suivre transversalement la mise en œuvre du programme Archipels en partage est passionnant. »', author = 'by Laurent Pacoud', offer = 'Une offre…';
+    var title = 'Les arts et les sociétés d’Outre-mer', quote = 'Loin des lieux, loin du chœur ? L’archipel planétaire des outre-mer compose un paysage paradoxal. Insulaire et exigu, ses volcans et ses lagons constituent des paysages de démesure. Flottant dans les eaux comme dans l’histoire, il est lointain toujours, mais partout tout le temps. Ses mosaïques culturelles sont les berceaux de créations singulières, empreintes de récits universels et d’histoires intimes, diverses parfois, communes souvent. Outre-mer, témoins et acteurs de l’effroi et de la beauté, quels sont vos arts, qu’est notre société ?', author = 'L. Pacoud', offer = 'Une offre…';
     var all = window.OEUVRES || [], oe = all.filter(function (o) { return o.sequence !== false; }), n = oe.length;
-    var T = A.INTRO_TL = { once: [-1, -.5, .052, .074], offer: [.004, .033], title: [.075, .098, .125, .148], q0: .118, w0: .2, D: .125, arrive: .78, outT: [.775, .795, .835, .855], enter: [.985, .993] };
+    var T = A.INTRO_TL = { once: [-1, -.5, .052, .074], offer: [.004, .033], title: [.075, .098, .162, .185], q0: .155, w0: .228, D: .125, arrive: .78, outT: [.775, .795, .835, .855], enter: [.985, .993] };
     T.stride = Math.min(.066, (.55 - T.w0) / Math.max(1, n - 1));
     var h = '';
     h += sc(T.once.join(' '), '<h1 class="once" id="i-once" aria-label="Il était une fois… ' + esc(offer) +
@@ -134,4 +134,23 @@
     if (ok) return done();
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () {});
   });
+})();
+
+/* P21 : citation d'ouverture alignée en contre, sous le « m » d'Outre-mer */
+(function () {
+  function al() {
+    var t = document.querySelector('.beat-title .big-title.poe'); if (!t) return;
+    var bt = t.closest('.beat-title'), q = bt.querySelector('.sub-q'), by = bt.querySelector('.by');
+    var on = innerWidth >= 760;
+    [q, by].forEach(function (e) { if (e) { e.classList.toggle('p21-r', on); e.style.marginRight = ''; } });
+    if (!on) return;
+    var lw = t.querySelectorAll('.lw'), w = lw[lw.length - 1], lts = w && w.querySelectorAll('.lt'); if (!lts || lts.length < 3) return;
+    var m = lts[lts.length - 3], br = bt.getBoundingClientRect(), mr = m.getBoundingClientRect();
+    var sc = br.width / (bt.offsetWidth || 1) || 1, d = Math.max(0, (br.right - mr.right) / sc);
+    [q, by].forEach(function (e) { if (e) e.style.marginRight = d.toFixed(1) + 'px'; });
+  }
+  var tm; function go() { clearTimeout(tm); tm = setTimeout(al, 60); }
+  addEventListener('resize', go); addEventListener('load', go);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  go();
 })();

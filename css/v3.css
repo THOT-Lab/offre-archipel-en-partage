@@ -1693,3 +1693,42 @@ body.in-intro .fs-btn::before { content: none !important; display: none !importa
 #orgwin .g-grp:not(:has(.g-row + .g-row)) .g-row > * { align-self: center; }
 #orgwin#orgwin .gantt .g-note { font-size: 11px !important; line-height: 1.35 !important; margin-top: 5px; }
 /* === /P19 === */
+
+/* === P20 === */
+/* texte d'ouverture (revue du Word) : paragraphe plus long, lisible et sans coupure disgracieuse */
+.beat-title .sub-q { max-width: 40em !important; line-height: 1.62 !important; text-wrap: pretty; }
+.beat-title .by { letter-spacing: .12em; }
+/* lien « Lecture conseillée » des approches */
+.ap-pre { color: var(--dim); font-size: 13px; margin-right: 4px; }
+/* prédiagnostic : synthèse en paragraphes, pastilles d'une phrase */
+.pd-syn + .pd-syn { margin-top: -4px; }
+.pd-pill { display: flex; align-items: center; }
+.pd-pill h4 { font-weight: 500; line-height: 1.4; }
+/* listes des briques (hypothèses, trois temps) : puces discrètes et respiration entre paragraphes */
+.ed .ed-p ul { display: grid; gap: 4px; margin: 8px 0 0; padding-left: 18px; }
+.ed .ed-p ul li { list-style: disc; } .ed .ed-p ul li::marker { color: var(--gold); }
+.ed .ed-p ul + p { margin-top: 10px; }
+/* Restituer : le rapport puis le coupon « Plateforme web » en pleine largeur, pour que son texte respire */
+@media (min-width: 761px) { .ed-b3 .b3-grid { grid-template-columns: 1fr; } .ed-b3 .b3-card { min-height: 0; padding: 16px 18px; } .b3-coupon .cp-s { max-width: 46em; } }
+/* === /P20 === */
+.ed-card .ed-p + .ed-p { margin-top: 10px; }
+
+/* === P21 === */
+.beat-title .p21-r { text-align: right !important; margin-left: auto !important; }
+.beat-title .sub-q.p21-r { max-width: 36em !important; }
+.ap-fz { width: 100%; max-width: 40em; margin: 10px 0 4px; border-collapse: collapse; font-size: 12.5px; line-height: 1.35; }
+.ap-fz th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); padding: 3px 10px 4px 0; border-bottom: 1px solid rgba(232,192,106,.3); }
+.ap-fz td { padding: 4px 10px 4px 0; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+.ap-fz td:nth-child(2), .ap-fz td:nth-child(3), .ap-fz th:nth-child(2), .ap-fz th:nth-child(3) { white-space: nowrap; }
+.approche .ap-btns { margin: 8px 0 0; }
+.cst-wrap .pro-h { margin-bottom: 8px; }
+.cst { font-size: 13.5px; }
+.cst th, .cst td { padding: 5px 10px; }
+.cst thead th { padding-top: 2px; }
+.cst-h { margin: 14px 0 4px; }
+.cst-note { margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
+@media (min-width: 761px) and (max-height: 800px) {
+  .tps-list li { padding: 9px 2px; } .tps-total { margin-top: 10px; } .tps-note { margin-top: 10px; }
+  .cst th, .cst td { padding: 4px 10px; }
+}
+/* === /P21 === */

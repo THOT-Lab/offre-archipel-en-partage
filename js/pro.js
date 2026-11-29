@@ -140,9 +140,10 @@
     var D = window.SITE.dashboard, a = D.approche || { blocs: [] };
     var html = '<blockquote class="enjeu"><p>' + esc(D.enjeu_contrat || '') + '</p></blockquote><div class="approches">' + a.blocs.map(function (b, i) {
       return '<section class="approche"><span class="ap-n">' + (i + 1) + '</span><div><h4>' + esc(b.titre) + '</h4>' + b.texte.map(function (t) { return '<p>' + A.inline(t) + '</p>'; }).join('') +
-        (b.lien && A.safeUrl(b.lien.url) ? '<a class="jr-a ap-lien" href="' + esc(A.safeUrl(b.lien.url)) + '" target="_blank" rel="noopener">goethe.de/prj/hum/de/dos/bau/21394277.html</a>' : '') + '</div></section>';
-    }).join('') + '</div>' +
-      '<p class="ap-btns"><button type="button" class="ed-btn" data-strat>Stratégie d\'entretiens</button></p>';
+        (b.lien && A.safeUrl(b.lien.url) ? (b.lien.prefixe ? '<span class="ap-pre">' + esc(b.lien.prefixe) + '</span>' : '') + '<a class="jr-a ap-lien" href="' + esc(A.safeUrl(b.lien.url)) + '" target="_blank" rel="noopener">goethe.de/prj/hum/de/dos/bau/21394277.html</a>' : '') +
+        (b.fuseaux ? '<table class="ap-fz"><thead><tr><th>Bassin</th><th>Fuseau</th><th>Heure de Paris</th></tr></thead><tbody>' + b.fuseaux.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
+        (b.strat ? '<p class="ap-btns"><button type="button" class="ed-btn" data-strat>Voir le détail</button></p>' : '') + '</div></section>';
+    }).join('') + '</div>';
     return { title: a.titre, html: html };
   };
   /* fenêtre « Stratégie d'entretiens » : effectifs par brique, journées à distance, créneaux de convergence (tableau sans filtre) */
@@ -158,8 +159,8 @@
     var dist = ((A.chap('brique1') || {}).special || {}).distance || '';
     A.popup.show('Stratégie d\'entretiens', '<div class="ed pp-ed st-strat">' +
       '<p><b>Brique 1, le diagnostic.</b> Deux entretiens stratégiques par territoire, sur huit territoires, soit seize entretiens : un expert local, un acteur de long cours ou un universitaire. Ils nouent les premiers liens et orientent le choix d\'un acteur capable d\'organiser l\'atelier.</p>' +
-      '<p><b>Brique 2, le Retex.</b> Vingt-huit entretiens : dix avec les artistes ou les représentants des initiatives, huit avec les organisateurs d\'ateliers et dix avec des tiers choisis au cours du projet, un par trajet artistique.</p>' +
-      '<p><b>Modalités.</b>' + esc(dist) + ' Une journée de travail permet de mener quatre à cinq entretiens, en visio, au téléphone ou par message audio.</p>' +
+      '<p><b>Brique 2, le Retex.</b> Vingt-huit entretiens : dix avec les artistes ou les représentants de groupements d\'artistes, huit avec les organisateurs d\'ateliers et dix avec des tiers choisis au cours du projet.</p>' +
+      '<p><b>Modalités.</b> ' + esc(dist) + '</p>' +
       fuseaux() + '</div>', { big: true });
   });
 

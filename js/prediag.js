@@ -19,7 +19,7 @@
   function titre(t) { return 'Art et société ' + (TITRES[t.id] || 'à ' + t.nom); }
   function host(url) { return String(url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''); }
   function pill(titre, sous, texte) {
-    return '<li class="pd-pill"><h4>' + esc(titre) + '</h4>' + (sous ? '<p class="pd-sub">' + esc(sous) + '</p>' : '') + '<p>' + texte + '</p></li>';
+    return '<li class="pd-pill"><h4>' + esc(titre) + '</h4>' + (sous ? '<p class="pd-sub">' + esc(sous) + '</p>' : '') + (texte ? '<p>' + texte + '</p>' : '') + '</li>';
   }
   /* acteur : nom, type, rôle clé, site, contact public (champ `contact` facultatif : à défaut, page de contact publique, puis site) */
   function actorMeta(a) {
@@ -62,11 +62,11 @@
     panel.setAttribute('aria-label', titre(t));
     /* version de l'offre : la synthèse, trois pastilles descriptives (rien de la matière), un accordéon sur les trois acteurs, la note */
     body.innerHTML =
-      '<p class="pd-syn">' + esc(d.synthese || 'Synthèse en cours de rédaction.') + '</p>' +
+      String(d.synthese || 'Synthèse en cours de rédaction.').split(/\n\n+/).map(function (x) { return '<p class="pd-syn">' + esc(x) + '</p>'; }).join('') +
       '<ul class="pd-pills">' +
-        pill('Développement d\'une bibliographie', '', '<b class="pd-num">' + nb + ' références</b> déjà réunies.') +
-        pill('Définition des entités à convier', '', 'Une vingtaine d\'entités à inviter à l\'atelier, dont la liste sera consolidée dans le cadre des entretiens stratégiques.') +
-        pill('Identification des acteurs stratégiques', '', 'Identification d\'un acteur stratégique en mesure d\'organiser l\'atelier.') +
+        pill('Développement et analyse d\'une bibliographie.') +
+        pill('Définition des entités à convier à l\'atelier.') +
+        pill('Identification d\'un acteur stratégique en mesure d\'organiser l\'atelier.') +
       '</ul>' +
       '<div class="pd-acc"><button type="button" class="pd-acc-h" aria-expanded="false" data-pd-acc>Pré-identification de ' + act.length + ' acteurs stratégiques' + A.icon('chev') + '</button>' +
         '<div class="pd-acc-b"><div>' + acteurs(act) + '</div></div></div>' +

@@ -882,7 +882,7 @@ window.SITE = {
      ],
      "lignes": [
       [
-       "Volet 1 : agir dans les territoires",
+       "Volet 1 : Agir dans les territoires",
        "10 initiatives socio-artistiques dans 8 territoires (a priori Guyane, Guadeloupe, Martinique, Mayotte, La Réunion, Nouvelle-Calédonie, Polynésie française, Saint-Pierre-et-Miquelon ou Saint-Martin)",
        "Un artiste, un groupe de citoyen·nes, un opérateur de développement"
       ],
@@ -955,7 +955,7 @@ window.SITE = {
       },
       {
        "titre": "État des lieux",
-       "texte": "Diagnostic initial, cartographie, entretiens exploratoires ; listing attendu le 15 février 2027.",
+       "texte": "Diagnostic initial, cartographie, entretiens exploratoires ; listing attendu mi-février 2027.",
        "date": "T1 2027"
       },
       {
@@ -1072,7 +1072,7 @@ window.SITE = {
    "blocs": [
     {
      "type": "texte",
-     "md": "Le diagnostic répond à l'objectif 1 des TdR. Il établit un état des lieux documenté et concis « qui servira de référence pour analyser les évolutions générées localement par le programme ». Il repose sur une revue documentaire et sa bibliographie, complétée par quelques entretiens stratégiques ; il nourrit le listing d'une vingtaine d'entités à convier à chaque atelier et la recommandation d'un acteur local pour l'organiser (listing attendu mi-février 2027)."
+     "md": "Le diagnostic répond à l'objectif 1 des TdR. Il établit un état des lieux documenté et concis « qui servira de référence pour analyser les évolutions générées localement par le programme ». Il repose sur une revue documentaire et bibliographique, complétée par quelques entretiens stratégiques ; il nourrit le listing d'une vingtaine d'entités à convier à chaque atelier et la recommandation d'un acteur local pour l'organiser (listing attendu mi-février 2027)."
     },
     {
      "type": "etapes",
@@ -1136,28 +1136,43 @@ window.SITE = {
    "special": {
     "rappels": {
      "titre": "Rappels généraux sur art et société",
-     "texte": "Le travail établira quelques éléments d'approche et de perspective vis-à-vis de ces deux concepts et de leur jonction."
+     "texte": "Le travail établira quelques éléments d'approche et de perspective vis-à-vis de ces deux concepts et de leur jonction. Une référence évidente : l'excellente étude de Delphine Frenoux, « Public Development Banks – Arts, Culture and Sustainable Development: Why? What? and How? » (coalition FiCS, 2025).",
+     "url": "https://financeincommon.org/public-development-banks-arts-culture-and-sustainable-development-why-what-and-how"
     },
     "territoires_note": "9 territoires présentés, 8 retenus in fine (Saint-Pierre-et-Miquelon ou Saint-Martin, au choix de Metis).",
     "reference": "qui servira de référence pour analyser les évolutions générées localement par le programme",
     "entretiens": {
      "titre": "Entretiens stratégiques",
      "chiffre": "2 par territoire, soit 2 × 8 = 16",
-     "texte": "Deux entretiens stratégiques par territoire, soit seize au total, ouvrent le travail. Ils nouent les premiers liens avec l'écosystème local, permettent de réviser la liste des entités à convier et d'orienter le choix d'un acteur capable d'organiser l'atelier."
+     "texte": "Il est proposé deux entretiens stratégiques par territoire, soit seize au total. Ils nouent des premiers liens avec l'écosystème local, permettent de renforcer l'étude documentaire, de réviser la liste des entités à convier et d'orienter le choix d'un acteur capable d'organiser l'atelier."
     },
     "art_societe": {
      "titre": "Approche art et société",
      "texte": "Nous lisons chaque territoire à travers ses arts et ses lieux : les arts plastiques, la musique, le spectacle vivant ou l'écriture n'y tiennent pas la même place et ne rejoignent pas le public par les mêmes chemins. Nous classons donc les pratiques par typologie d'art, pour voir comment chacune se comporte d'un territoire à l'autre, et par typologie de diffusion, pour comprendre où et comment les œuvres rencontrent les habitants. Chaque famille de lieux, des musées et galeries qui accueillent les arts plastiques aux centres culturels et lieux de diffusion consacrés à la musique et au spectacle vivant, fait l'objet de sa propre cartographie.",
      "lieux_titre": "Les lieux de l'art, avec une cartographie pour chacun",
      "lieux": [
-      { "titre": "Musées et galeries", "texte": "Arts plastiques" },
-      { "titre": "Centres culturels et lieux de diffusion", "texte": "Musique et spectacle vivant" }
+      {
+       "titre": "Musées et galeries",
+       "texte": "Arts plastiques"
+      },
+      {
+       "titre": "Centres culturels et lieux de diffusion",
+       "texte": "Musique et spectacle vivant"
+      }
      ]
     },
-    "distance": "Des journées d'entretiens pourront être organisées à distance, si les collaborateurs de Metis le souhaitent, éventuellement dans une salle de conférence de l'AFD. Les entretiens sont menés par le consultant ; les collaborateurs de Metis peuvent s'y joindre librement.",
+    "distance": "Des journées d'entretiens seront organisées à distance. Si les collaborateurs de Metis le souhaitent, ces journées pourraient éventuellement s'effectuer dans une salle de conférence de l'AFD afin de faciliter leur participation.",
     "explorer_kicker": "Explorateur",
     "explorer_titre": "Explorer les territoires",
-    "explorer_texte": "Choisissez un territoire dans la liste ou sur le globe. Quatre onglets : développement, écosystème Arts & Sociétés, entités à convier (organisateurs potentiels en corail), entretiens stratégiques. Données de travail issues de sources publiques, avec leur année."
+    "explorer_texte": "Choisissez un territoire dans la liste ou sur le globe. Quatre onglets : développement, écosystème Arts & Sociétés, entités à convier (organisateurs potentiels en corail), entretiens stratégiques. Données de travail issues de sources publiques, avec leur année.",
+    "revision": {
+     "titre": "Révision documentaire",
+     "paragraphes": [
+      "Mobilisant tous les moyens de recherche à distance, il sera visé la synthèse et la pertinence dans une perspective « Art et société », c'est-à-dire en visant à caractériser chaque territoire vis-à-vis de ses enjeux de développement et de ses qualités sociétales, et de mettre ces enjeux et qualités en perspective avec les productions artistiques, leurs formes et leurs influences. Seront caractérisés les arts et les lieux culturels : arts plastiques, musique, spectacle vivant ou écriture ne tiennent pas la même place et ne rejoignent pas le public par les mêmes chemins partout. Nous classons les pratiques par typologie d'art, pour tenter de voir comment chacune se comporte d'un territoire à l'autre, et par typologie de diffusion, pour comprendre où et comment les œuvres rencontrent les habitants. Chaque famille de lieux, des musées et galeries qui accueillent les arts plastiques aux centres culturels et lieux de diffusion consacrés à la musique et au spectacle vivant, fait l'objet de sa propre cartographie.",
+      "Il sera dégagé une description synthétique des dynamiques Arts/Sociétés pour chaque territoire, incluant l'identification des acteurs et des pratiques, les besoins, les freins et les opportunités.",
+      "En conclusion de ce travail, une analyse comparative sera présentée."
+     ]
+    }
    }
   },
   {
@@ -1172,7 +1187,7 @@ window.SITE = {
    "blocs": [
     {
      "type": "texte",
-     "md": "Cette brique réunit les objectifs 2, 3 et 4 : constater les effets, intégrer les évaluations des ateliers, recommander. Notre principe : prolonger la méthode de Metis, non en inventer une à côté. Nous gardons les trois temps de la grille des Retex (intentions initiales, mise en œuvre réelle, perspectives) et les élargissons à dix dimensions.\n\nNous écoutons trois voix : les artistes ou représentants des groupements artistiques, les organisateurs des ateliers et des tiers choisis au cours du projet (participants, opérateurs, agences AFD, acteurs du territoire). Les Retex 2022-2023 notent qu'il n'a pas toujours été possible d'interroger la population ; celui de 2024-2025 n'a interrogé que 5 participants sur 44 personnes. Parmi les tiers, nous laissons une place aux participants pour corriger ce déséquilibre."
+     "md": "Cette brique réunit les objectifs 2, 3 et 4 : constater les effets, intégrer les évaluations des ateliers, recommander. Le principe d'action : prolonger la méthode de Metis. Nous gardons les trois temps de la grille des Retex : intentions initiales, mise en œuvre réelle, perspectives. Nous proposons d'écouter trois voix en priorité : les artistes ou représentants des groupements artistiques, les organisateurs des ateliers et des tiers choisis au cours du projet (participants, opérateurs, agent AFD, acteurs du territoire)."
     },
     {
      "type": "tableau",
@@ -1489,7 +1504,7 @@ window.SITE = {
     },
     {
      "type": "texte",
-     "md": "Un plan de **28 entretiens** à distance, en visio, au téléphone ou par message audio. Un jour de travail permet de mener 4 à 5 entretiens. Chaque entretien donne un compte rendu qui complète les formulaires d'analyse d'impact."
+     "md": "Un plan de 28 entretiens à distance, en visioconférence (ou au téléphone si trop difficile de convenir d'une visio). Des enregistrements pourraient être proposés afin de constituer une base de données de « feedback Metis » en vue de capitalisation et valorisation. Il est considéré qu'un jour de travail permet de mener 4 à 5 entretiens. Chaque entretien fait l'objet d'un compte rendu, qui complète les formulaires d'analyse d'impact. Les questions posées sont développées par le consultant et pourront être révisées par Metis au préalable, en complément du cadre donné par la liste de questionnement figurant en 2.2.B des TdR."
     },
     {
      "type": "entretiens",
@@ -1497,30 +1512,30 @@ window.SITE = {
       {
        "nom": "Initiatives",
        "periode": "10 entretiens",
-       "cibles": "1 avec l'artiste ou le représentant du groupement artistique de chacune des 10 initiatives",
+       "cibles": "1 avec l'artiste ou le (ou les) représentant(s) du groupement artistique de chacune des 10 initiatives.",
        "nb": 10
       },
       {
        "nom": "Ateliers",
        "periode": "8 entretiens",
-       "cibles": "1 avec l'organisateur de chacun des 8 ateliers",
+       "cibles": "1 avec l'organisateur de chacun des 8 ateliers.",
        "nb": 8
       },
       {
        "nom": "Trajets artistiques",
        "periode": "10 entretiens",
-       "cibles": "1 tiers par trajet artistique, choisi au cours du projet",
+       "cibles": "1 tiers par trajet artistique, choisi au cours du projet.",
        "nb": 10
       }
      ]
     },
     {
      "type": "texte",
-     "md": "Échantillonnage raisonné : les huit territoires, les dix initiatives, un cas difficile et une réussite évidente. Les tiers sont choisis au cours du projet, sans s'en remettre au seul opérateur. Vingt-huit entretiens ne permettent pas de généraliser : ils permettent d'analyser des mécanismes."
+     "md": "Les Retex 2022-2023 notent qu'il n'a pas toujours été possible d'interroger la population. Il conviendrait de pouvoir tout de même avoir un feedback citoyen. Développer une plateforme simple avec un QR code est une solution pratique et facile à mettre en œuvre pour récolter des données.\n\nAu final, le consultant crée une fiche par initiative socioculturelle, qui inclut les considérations sur les ateliers et les 2 bourses. Par souci d'objectivation, chaque fiche d'initiative est relue par les personnes interrogées, puis par Metis ; les désaccords sont conservés."
     },
     {
      "type": "texte",
-     "md": "### Évaluer les impacts\n\nNous visons une **contribution plausible, non une attribution**. La théorie du changement de Metis est traduite en six hypothèses (la rencontre du triangle transforme chaque catégorie ; la création exigeante accroît fierté et confiance ; l'ancrage dans un opérateur relie au réel ; la diffusion amplifie ; la visibilité attire des acteurs publics ; l'expérience donne envie de reproduire) que la grille met à l'épreuve. Nous utilisons un Outcome Harvesting allégé et le « changement le plus significatif », sélectionné collectivement. Pas de monétisation."
+     "md": "### Évaluer les impacts\n\nLa théorie du changement de Metis est traduite en six hypothèses :\n\n- La rencontre du triangle transforme chaque catégorie ;\n- La création exigeante accroît fierté et confiance ;\n- L'ancrage dans un opérateur relie au réel ;\n- La diffusion amplifie ;\n- La visibilité attire des acteurs publics ;\n- L'expérience donne envie de reproduire.\n\nLa grille d'analyse devra mettre ces hypothèses à l'épreuve."
     },
     {
      "type": "tableau",
@@ -1533,7 +1548,7 @@ window.SITE = {
      "lignes": [
       [
        "Théorie du changement et analyse de contribution",
-       "Conclure sur une contribution plausible, non sur une attribution ; adaptée aux projets « graines »",
+       "Conclure sur une contribution plausible, non sur une attribution.",
        "Risque de confirmer la théorie plutôt que de l'éprouver"
       ],
       [
@@ -1549,10 +1564,10 @@ window.SITE = {
       [
        "SROI (retour social sur investissement)",
        "Parle aux financeurs",
-       "Monétisation fragile sur de petits budgets d'initiatives : écarté"
+       "Monétisation fragile sur de petits budgets d'initiatives"
       ],
       [
-       "Indicateurs UNESCO Culture|2030",
+       "Indicateurs UNESCO Culture 2030",
        "Aligne le vocabulaire avec les ODD",
        "Pensés pour les politiques publiques ; données souvent absentes outre-mer"
       ],
@@ -1642,13 +1657,13 @@ window.SITE = {
       },
       {
        "titre": "Éthique et données",
-       "md": "- Consentement en trois niveaux distincts : participer, être enregistré·e, être cité·e (nominativement, anonymement ou pas du tout).\n- Anonymat par défaut pour les participants ; anonymisation renforcée dans les petits collectifs.\n- Stockage chiffré dans l'Union européenne ; audios supprimés après validation de la transcription.\n- Droit de retrait, droit à l'image et droits d'auteur des artistes ; savoirs traditionnels : consentement des détenteurs.\n- Mineurs : accord des familles."
+       "md": "- Consentement d'être nommé, enregistré ou cité (nominativement, anonymement ou pas du tout).\n- Anonymat par défaut pour les participants.\n- Respect du droit à l'image et droits d'auteur des artistes.\n- Savoirs traditionnels : consentement des détenteurs."
       }
      ]
     },
     {
      "type": "texte",
-     "md": "### Recommandations et analyse critique de l'ingénierie Metis\n\nQuestion centrale : Metis intervient-il **au bon endroit, au bon moment, de la bonne manière** dans les Outre-mer ? Quatre temps : synthèse des opinions, méta-synthèse (convergences, divergences, angles morts), formulation de thèses argumentées, puis mise en débat dans un atelier de deux heures avec Metis, la FDNC et des acteurs de territoires : chaque thèse est adoptée, amendée, instruite ou rejetée. Des thèses **provisoires**, chacune avec la question qu'elle pose, seront confrontées aux entretiens de 2027-2028."
+     "md": "### Recommandations et analyse critique de l'ingénierie Metis\n\nQuestion centrale : Metis intervient-il au bon endroit, au bon moment, de la bonne manière dans les Outre-mer ?\n\nTrois temps :\n\n- synthèse des opinions et méta-synthèse (convergences, divergences, angles morts) ;\n- formulation des positions des consultants, de l'analyse argumentée et rationnelle à l'intime conviction ;\n- mise en débat dans des ateliers avec Metis (et la FDNC et des acteurs de territoires dans la mesure du possible).\n\nLes thèses sont adoptées, amendées, instruites ou rejetées."
     },
     {
      "type": "theses",
@@ -1741,7 +1756,7 @@ window.SITE = {
     },
     {
      "type": "texte",
-     "md": "Le PowerPoint seul est un format daté : il est fourni, mais comme déclinaison de la plateforme. **La plateforme est hébergée et maintenue pendant 1 an après la conclusion du contrat** (frais de gestion inclus pour 1 an seulement) ; au-delà, reprise par Metis ou prolongation à convenir."
+     "md": "Le PowerPoint seul est un format daté : il est fourni, mais comme déclinaison de la plateforme. La plateforme est hébergée et maintenue pendant 1 an après la conclusion du contrat (frais de gestion inclus pour 1 an seulement) ; au-delà, reprise par Metis ou prolongation à convenir."
     },
     {
      "type": "texte",
@@ -1797,7 +1812,7 @@ window.SITE = {
      "type": "encadre",
      "style": "note",
      "titre": "Cette plateforme",
-     "md": "Ce que vous parcourez est une **maquette de travail** de la plateforme finale : même esprit, même navigation, mais des contenus à co-construire. Elle fonctionne hors connexion, par simple ouverture du fichier, pour rester consultable depuis les territoires à faible connectivité."
+     "md": "Ce que vous parcourez est une maquette de travail de la plateforme finale : même esprit, même navigation, mais des contenus à co-construire. Elle fonctionne hors connexion, par simple ouverture du fichier, pour rester consultable depuis les territoires à faible connectivité."
     },
     {
      "type": "encadre",
@@ -1979,7 +1994,7 @@ window.SITE = {
    "blocs": [
     {
      "type": "texte",
-     "md": "Laurent Pacoud est un profil pont, à l'image du triangle Metis : ingénieur (EIGSI La Rochelle), treize ans à l'AFD sur l'eau, les risques et les infrastructures (passation de marchés FIDIC) jusqu'à la direction de l'agence du Pérou, cofondateur de Metis, puis producteur et curateur d'expositions immersives. Son ingénierie participative vient du dialogue avec les peuples autochtones d'Amazonie, de l'intelligence collective et des simulations de négociation qu'il enseigne en géopolitique. Sa négociation et sa diplomatie s'appuient sur la direction d'une agence pays, la stratégie de risques de l'IORA pour le MEAE, les COP et les partenariats européens. Sa narration et sa parole se nourrissent de dispositifs d'exposition immersifs, de plusieurs années de théâtre, de prise de parole en public et d'enseignement."
+     "md": "À l'image du triangle Metis, Laurent Pacoud présente un profil-pont : ingénieur de formation, fort de quatorze ans d'expérience à l'AFD et passionné de psychologie, de sociologie, de philosophie et d'histoire de l'art, il a travaillé dans de nombreux secteurs d'activité, dans plus de vingt pays, avant de créer une entreprise conçue comme un laboratoire d'innovation.\n\nÀ l'AFD, il a été chef de projet dans les domaines de la gestion de l'eau, des risques naturels, de la météorologie et de l'adaptation au changement climatique. Il a terminé son parcours en dirigeant l'agence du Pérou.\n\nIl crée Thot en 2024 autour de trois axes majeurs : i) poursuivre le développement de coopérations internationales, notamment dans les domaines des risques naturels et de l'océanographie ; ii) promouvoir les liens entre arts, sciences et technologies, en endossant tour à tour les rôles de producteur, de curateur d'expositions immersives et d'agent d'artiste ; iii) accompagner des PME dans leur stratégie, dont une start-up spécialisée dans l'IA, ce qui l'amène à se former au développement de plateformes web et de logiciels assisté par l'intelligence artificielle.\n\nFervent défenseur de la cocréation, de l'intelligence collective et des démarches participatives, Laurent se reconnaît particulièrement dans la démarche Metis.\n\nIl se sent proche des réalités ultramarines, du fait de sa connaissance des sociétés caribéennes et de ses expériences professionnelles dans l'archipel des Mascareignes.\n\nIl est particulièrement motivé par cette mission, tant par sa nature transdisciplinaire que par la résonance de ses finalités avec ses convictions personnelles."
     },
     {
      "type": "frise_parcours",
@@ -1989,20 +2004,21 @@ window.SITE = {
        "titre": "Production, curation, vulgarisation – Thot Art",
        "puces": [
         {
-         "texte": "Production, curation et construction de l'ensemble du projet, incluant l'aspect vulgarisation scientifique",
-         "detail": "Exposition « Chiribiquete VR – Huellas ancestrales de la Amazonía », Alliance française de Bogotá, sede Chicó, festival Noviembre Digital / Novembre numérique (19 novembre – 19 décembre 2026), avec Nicolas Villaume (explorateur National Geographic, Conversations du Monde)."
+         "texte": "Production, curation, vulgarisation",
+         "detail": "Exposition « Chiribiquete VR – Huellas ancestrales de la Amazonía », Alliance française de Bogotá, sede Chicó (inauguration le 19 novembre 2026), avec Nicolas Villaume (explorateur National Geographic)."
         },
         {
          "centre": true,
          "url": "https://thot-lab.github.io/chiribiquete-vr/"
         },
         {
-         "texte": "Production, curation et construction de l'ensemble du projet, incluant l'aspect vulgarisation scientifique",
-         "detail": "Installation Chiribiquete VR au Musée Rietberg, Zurich (30 octobre 2026 – 14 mars 2027)."
+         "texte": "Développement d'une œuvre immersive sur 32 m d'écran",
+         "detail": "Installation Chiribiquete VR au Musée Rietberg, Zurich (30 octobre 2026 – 14 mars 2027).",
+         "url": "https://rietberg.ch/en/exhibitions/amazonian-legacies"
         },
         {
          "texte": "Vulgarisation des savoirs : Andean Amazonia VR",
-         "detail": "Mission de vulgarisation scientifique sur l'hydro-climatologie andine (2025), avec Nicolas Villaume.",
+         "detail": "Mission de vulgarisation scientifique sur l'hydro-climatologie andine (2025), avec Nicolas Villaume. Comprendre les rivières volantes :",
          "url": "https://andeanamazoniavr.net/"
         }
        ]
@@ -2012,17 +2028,17 @@ window.SITE = {
        "titre": "Activité de conseil – Thot",
        "puces": [
         {
-         "texte": "Coordonnateur d'une équipe d'ingénieurs pour le design du centre de modélisation des risques naturels à Bogotá",
-         "detail": "IGN FI / 3EC, appui à la Ville de Bogotá (IDIGER) pour le diagnostic et la conception d'un centre de modélisation des risques et de l'adaptation au changement climatique, 2026.",
+         "texte": "Coordonnateur d'une équipe d'ingénieurs pour le design du centre de modélisation des risques naturels à Bogotá – 2026",
+         "detail": "IGN FI / 3EC, appui à la Ville de Bogotá (IDIGER) pour le diagnostic et la conception d'un centre de modélisation des risques et de l'adaptation au changement climatique.",
          "url": null
         },
         {
-         "texte": "Conseil en stratégie pour l'entreprise NUA.",
+         "texte": "Conseil en stratégie pour l'entreprise NUA, 2025",
          "url": "https://www.nuaperu.com/"
         },
         {
-         "texte": "Conseil en stratégie pour le lancement de la start-up Pollinations.ai",
-         "detail": "Structuration, levée de fonds, business model, organisation, 2025.",
+         "texte": "Conseil en stratégie pour le lancement de la start-up Pollinations.ai – 2025",
+         "detail": "Structuration, levée de fonds, business model, organisation.",
          "url": "https://pollinations.ai"
         },
         {
@@ -2032,7 +2048,7 @@ window.SITE = {
         },
         {
          "texte": "Institut méditerranéen de l'eau (IME) : montage de projets de coopération européens en Méditerranée",
-         "detail": "BayWatch, Tech4MED, océanographie ; note « One Regional Water Cycle » (Forum euro-méditerranéen, nov. 2025) ; contribution à l'UNOC3 (Nice) au nom de l'IME ; assistance technique et évaluation de projets environnementaux (IME, Fondation Prince Albert II).",
+         "detail": "Montage de projet EU avec AFD et AMU : BayWatch et Tech4MED dans le domaine de l'océanographie méditerranéenne et développement de la note de positionnement « One Regional Water Cycle » (Forum euro-méditerranéen, nov. 2025) ; contribution à l'UNOC3 (Nice) au nom de l'IME ; assistance technique et évaluation de projets environnementaux (IME, Fondation Prince Albert II).",
          "url": null
         },
         {
@@ -2044,7 +2060,8 @@ window.SITE = {
       {
        "annee": "2020-2022",
        "titre": "Directeur AFD Pérou",
-       "texte": "Eau, Amazonie, logement social, patrimoine de Lima. En 2021, pilote Metis Ojo Verde."
+       "texte": "Eau, Amazonie, logement social, patrimoine de Lima. En 2021, pilote Metis Ojo Verde.",
+       "url": "https://stakeholders.com.pe/noticias-sh/nombramientos-agencia-francesa-de-desarrollo-anuncia-nuevo-director/"
       },
       {
        "annee": "Depuis 2021",
@@ -2059,7 +2076,7 @@ window.SITE = {
       {
        "annee": "2013-2017",
        "titre": "Gestion de l'eau, gestion des risques naturels et adaptation au changement climatique",
-       "texte": "Chef de projet eau et assainissement ; stratégie de réduction des risques de catastrophes ; COP21 et COP22."
+       "texte": "Chef de projet eau et assainissement ; stratégie de réduction des risques de catastrophes ; COP21 et COP22. Politiques environnementales à La Réunion et à Maurice."
       },
       {
        "annee": "2009-2013",
@@ -2082,8 +2099,7 @@ window.SITE = {
     "role": "fondateur de Thot",
     "metis_titre": "Connaissance intime de Metis",
     "metis": [
-     "Il fait partie des six agents de l’AFD à l’origine de Metis, au sein du programme Intraprenariat en 2018.",
-     "En 2021, alors directeur de l’AFD au Pérou, il a porté Ojo Verde, l’un des dix projets pilotes de Metis."
+     "Il fait partie des six agents de l’AFD à l’origine de Metis, au sein du programme Intraprenariat en 2018. En 2021, alors directeur de l’AFD au Pérou, il a porté Ojo Verde, l’un des dix projets pilotes de Metis."
     ],
     "parcours_titre": "Expérience professionnelle",
     "diplomes_titre": "Diplômes et formation",
@@ -2093,22 +2109,19 @@ window.SITE = {
      "Économie et sociologie, Université Laval, 2006"
     ],
     "formation": [
-     "Une année de formation professionnelle en histoire de l'art à l'École des Beaux-Arts de Paris, 2026",
+     "Une année de formation professionnelle en histoire de l'art à l'École des Beaux-Arts de Paris – 2026",
      "Prise de parole en public, théâtre de scène et théâtre d'improvisation (2 ans)"
     ],
     "mobilisation_titre": "Mobilisation des compétences",
     "mobilisation_sous_titre": "Gestion de la contrainte budgétaire",
     "mobilisation": [
      {
-      "texte": "Le consultant coordonnateur est amené à adapter ses prix journaliers."
-     },
-     {
       "texte": "Il est proposé un système d'articulation de la mobilisation du coordonnateur avec un junior, afin d'optimiser les coûts de production.",
-      "detail": "Laurent Pacoud, basé à Paris, assure le pilotage, la conduite principale des entretiens, l'analyse et la validation des livrables. Un·e junior, jeune diplômé·e orienté·e arts, culture et politiques culturelles, l'appuie : préparation des entretiens et coordination des agendas, listing des entités à convier, premiers jets de grilles, comptes rendus, rédaction. La personne sera présentée à Metis au lancement et sera indépendante de Metis."
+      "detail": "Laurent Pacoud, basé à Paris, assure le pilotage, la conduite principale des entretiens, l'analyse et la validation des livrables. Un·e junior, jeune diplômé·e orienté·e arts, culture et politiques culturelles, l'appuie : préparation des entretiens et coordination des agendas, listing des entités à convier, premiers jets de grilles, comptes rendus, rédaction. La personne sera présentée à Metis."
      },
      {
       "texte": "En réponse aux termes de référence, qui demandent de préciser “les frais éventuels de déplacement et d'hébergement, ainsi que les éventuels coûts de mobilisation de partenaires ou experts locaux” (TdR, § livrables de l'offre) : le consultant considère le budget comme restreint au vu de l'étendue du travail intellectuel.",
-      "detail": "Pour la mobilisation d'un partenaire local, il est proposé d'insérer dans le mandat de l'organisateur de chaque atelier un petit sous-mandat d'accompagnement du processus d'évaluation."
+      "detail": "Pour la mobilisation d'un partenaire local, il est proposé d'insérer dans le mandat de l'organisateur de chaque atelier un mandat d'accompagnement du processus d'évaluation."
      }
     ],
     "note_mission": "Aucune mission sur place n'est prévue, ce qui est regrettable : une présence au premier atelier permettrait un regard concret et humain sur le déroulé de ces démarches. Le consultant se tient toutefois à la disposition de Metis pour effectuer une telle mission, qui enrichirait le trajet mais ne semble pas entrer dans le budget."
@@ -2698,8 +2711,7 @@ window.SITE = {
       {
        "titre": "Mission",
        "lignes": [
-        "Créé en 2021 et hébergé au sein de l'AFD, le Fonds Metis vise les Objectifs de développement durable.",
-        "Chaque initiative réunit un artiste, un opérateur de développement et une population locale sur un territoire : la démarche de création et l'œuvre deviennent des leviers de transformation."
+        "Créé en 2021 et hébergé au sein de l'AFD, le Fonds Metis vise les Objectifs de développement durable. Chaque initiative réunit un artiste, un opérateur de développement et une population locale sur un territoire : la démarche de création et l'œuvre deviennent des leviers de transformation."
        ]
       }
      ],
@@ -2737,11 +2749,7 @@ window.SITE = {
      "fonction": "fondatrice et directrice du Fonds Metis",
      "url": "https://metis.afd.fr/notre-mission/"
     },
-    "bibliotheque": "Bibliothèque Metis",
-    "source": {
-     "texte": "AFD, page « Le fonds Metis », consultée le 26/11/2026",
-     "url": "https://www.afd.fr/fr/le-fonds-metis"
-    }
+    "bibliotheque": "Bibliothèque Metis"
    },
    "archipels": {
     "titre": "Comprendre Archipels en partage",
@@ -2757,7 +2765,7 @@ window.SITE = {
        ]
       },
       {
-       "titre": "Volet 1 : agir dans les territoires",
+       "titre": "Volet 1 : Agir dans les territoires",
        "lignes": [
         "Dix initiatives socio-artistiques dans huit territoires (a priori Guyane, Guadeloupe, Martinique, Mayotte, La Réunion, Nouvelle-Calédonie, Polynésie française, Saint-Pierre-et-Miquelon ou Saint-Martin).",
         "Chaque initiative réunit un artiste, un groupe de citoyen·nes et un opérateur de développement."
@@ -2766,11 +2774,11 @@ window.SITE = {
      ],
      [
       {
-       "titre": "Volet 2 : renforcer, relier, diffuser",
+       "titre": "Volet 2 : Renforcer, relier, diffuser",
        "liste": [
         "Huit ateliers de renforcement des capacités, un par territoire : une demi-journée, une vingtaine d'acteurs.",
         "Deux bourses « Mobilité Metis » pour des artistes du réseau, avec des échanges entre pairs et des créations à quatre mains.",
-        "Un produit audiovisuel transversal, l'étude (environ 100 pages) et un événement de restitution à Paris."
+        "Une étude d'environ 100 pages (et potentiel événement de restitution à Paris)."
        ]
       }
      ],
@@ -2780,10 +2788,10 @@ window.SITE = {
        "liste": [
         "**Nov. 2026** : remise des offres (30 novembre 2026).",
         "**Mi-déc. 2026** : lancement, réunion et note de cadrage.",
-        "**T1 2027** : état des lieux, diagnostic initial, cartographie, entretiens exploratoires ; listing attendu le 15 février 2027.",
+        "**T1 2027** : état des lieux, diagnostic initial, cartographie, entretiens exploratoires ; listing attendu mi-février 2027.",
         "**T2 2027** : présentation du diagnostic, finalisation et échange avec Metis et la FDNC.",
         "**T1 2027 - T1 2028** : suivi des initiatives, entretiens et retour d'expérience post-projets.",
-        "**T3 2028** : synthèse et restitution, brief de synthèse ; événement élargi à Paris au second semestre."
+        "**T3 2028** : synthèse et restitution, brief de synthèse (potentiel événement élargi à Paris au second semestre)."
        ]
       }
      ]
@@ -2802,38 +2810,73 @@ window.SITE = {
     {
      "titre": "L'approche pont",
      "texte": [
-      "Relier les mondes : l'art, le développement, les institutions et les territoires. Ils ne parlent pas la même langue ; le travail consiste à traduire les mots, les attentes et les contraintes de chacun, pour que les uns se reconnaissent dans ce que disent les autres.",
-      "C'est le profil de Laurent Pacoud : ingénieur, ancien de l'AFD, cofondateur de Metis, puis producteur et curateur d'expositions. Il connaît de l'intérieur les deux rives que cette étude doit rapprocher.",
-      "Une inspiration majeure de Thot : le manifeste du Bauhaus (Walter Gropius, 1919), qui appelait à réunir les arts et l'artisanat pour bâtir ensemble l'environnement humain. Cette ambition rejoint l'analyse art et société et la perspective de Metis, qui veut faire se rejoindre politiques de développement et pratiques artistiques : redonner à l'artiste un rôle dans la construction de l'environnement humain."
+      "Relier les mondes : l'art, le développement, les institutions et les territoires. Ces acteurs ne parlent pas la même langue ; le travail consiste à traduire, à trouver des zones de convergence à la jonction des attentes et des contraintes de chacun.",
+      "Une inspiration majeure de Thot : le manifeste du Bauhaus (Walter Gropius, 1919), qui appelait à réunir les arts pour bâtir ensemble l'environnement humain. Cette ambition rejoint l'analyse art et société et la perspective de Metis, qui veut faire se rejoindre politiques de développement et pratiques artistiques : redonner à l'artiste un rôle dans la construction de nos avenirs durables."
      ],
-     "lien": { "url": "https://www.goethe.de/prj/hum/de/dos/bau/21394277.html" }
+     "lien": {
+      "url": "https://www.goethe.de/prj/hum/de/dos/bau/21394277.html",
+      "prefixe": "Lecture conseillée : "
+     }
     },
     {
      "titre": "La construction participative",
      "texte": [
-      "Metis repose sur un principe d'action : un artiste, un opérateur de développement et une population travaillent ensemble, dans la co-création. Nous le faisons vivre dans le contrat lui-même, en commençant par la relation avec Metis.",
-      "Les livrables sont co-construits avec les acteurs du projet, les artistes et les collaborateurs de Metis. C'est vrai en particulier de la plateforme web, proposée à la place du PowerPoint final : ateliers de co-conception, relectures, validation des contenus par les personnes concernées."
+      "Metis repose sur un principe d'action : un artiste, un opérateur de développement et une communauté travaillent ensemble, dans la co-création. C'est cet esprit que nous souhaitons faire vivre dans le contrat lui-même, en commençant par la relation avec les collaborateurs de Metis.",
+      "Les livrables sont co-construits avec les acteurs du projet, les artistes et les collaborateurs de Metis. C'est vrai en particulier de la plateforme web, proposée en conclusion, qui pourra faire l'objet d'ateliers de coconception et pourrait devenir le socle d'un processus participatif."
      ]
     },
     {
      "titre": "L'approche par l'écoute",
      "texte": [
-      "Entretiens, écoute active, restitution fidèle de la parole des acteurs : ce qui est écrit doit pouvoir être relu et reconnu par ceux qui l'ont dit.",
-      "Une posture de facilitation, nourrie par une formation à la prise de parole et à l'improvisation : laisser de la place, relancer sans orienter, accueillir les silences."
+      "Il est vite arrivé d'interpréter. Le rôle d'un consultant évaluateur est d'être particulièrement à l'écoute et fidèle dans ses retranscriptions. La curiosité doit garantir la capacité à faire émerger les opinions tout en gardant une perspective de neutralité (relancer sans orienter, se laisser convaincre, explorer les subjectivités). Deux oreilles, une bouche."
      ]
     },
     {
      "titre": "Faire lien : l'exécution du contrat comme une œuvre commune",
      "texte": [
-      "Metis défend que l'art fait lien ; il est cohérent que l'étude fasse lien elle aussi. Nous concevons donc l'exécution du contrat comme une ingénierie des rencontres, un design des interactions en présence, que l'on pourrait appeler, en langue courante, un design relationnel. La présence couvre autant la rencontre physique que la co-présence à distance, en visio ou par la voix.",
-      "Concrètement, ce sont des gestes simples : un rendez-vous mensuel ouvert de quarante-cinq minutes, des réunions au siège de l'AFD pour le lancement et la restitution du diagnostic, une minute de création offerte par une personne rencontrée à l'ouverture de chaque entretien, des cartes postales sonores, une relecture partagée des fiches avec les personnes concernées. Le dispositif reste proportionné, environ deux à trois jours au total, afin de ne pas alourdir les agences, dont les Retex signalent déjà la charge."
+      "Metis défend que l'art fait lien. Il est cohérent que l'étude fasse lien. Nous concevons donc l'exécution du contrat comme une ingénierie des rencontres, un design des interactions. Concrètement, ce sont des gestes simples : des réunions au siège de l'AFD pour le lancement et les restitutions des livrables, des invitations à alimenter et à réviser les livrables, surtout la plateforme finale proposée, etc. Le dispositif reste proportionné, environ deux à trois jours au total, avec l'idée de ne pas alourdir les agences AFD (dont les Retex signalent déjà la charge)."
      ]
     },
     {
      "titre": "Les technologies mobilisées",
      "texte": [
-      "Les technologies mobilisées dans le cadre du contrat permettent une gestion des données remarquable, dans la façon de les traiter comme dans la façon de les présenter. Ces modes de présentation pourront être discutés et agréés en commun.",
-      "La présente plateforme préfigure les possibilités de démonstration qui pourront être mises en œuvre pour l'élaboration des rapports d'abord, et surtout pour les moyens de diffusion in fine. Le travail de développement de cette plateforme d'offre est en soi une part du travail ; il relève à ce stade de la pleine et entière propriété de Thot, mais cherche à inspirer les collaborateurs de Metis pour penser ensemble les meilleurs moyens de diffusion en fin de contrat."
+      "Les technologies mobilisées dans le cadre du contrat permettent une gestion des données remarquable, dans la façon de les traiter comme dans la façon de les présenter. Ces modes de présentation pourront être discutés et agréés en commun. La présente plateforme préfigure les possibilités de démonstration qui pourront être mises en œuvre pour l'élaboration des rapports d'abord, et surtout pour les moyens de diffusion in fine. Le travail de développement de la présente plateforme est en soi une part du travail ; il relève à ce stade de la pleine et entière propriété de Thot, mais cherche à inspirer les collaborateurs de Metis pour penser ensemble les meilleurs moyens de diffusion en fin de contrat."
+     ]
+    },
+    {
+     "titre": "Catégoriser les arts, dites-vous ?",
+     "texte": [
+      "L'enjeu d'analyser implique une discrimination. La distinction entre musique et peinture est, a priori, plutôt évidente. Ce peut être plus délicat pour d'autres formes d'art, comme la poésie qui se mêle au théâtre, un carnaval ou un festival qui embarquent tout. Art, art de vivre ensemble et culture se fondent souvent, d'où la part philosophique qu'implique une « analyse Art/Société ». Le consultant devra donc proposer un cadre d'analyse qui pourrait être révisé et agréé par les collaborateurs de Metis, avant que soit systématisée l'application de ce cadre sur chaque territoire. Pour ce travail, des échanges avec Christian Joschke, historien de l'art et professeur aux Beaux-Arts de Paris, pourraient être envisagés."
+     ]
+    },
+    {
+     "titre": "Synthèse de la stratégie d'entretiens",
+     "strat": true,
+     "texte": [
+      "Quarante-quatre entretiens, tous à distance. Pour le diagnostic, seize entretiens stratégiques, deux par territoire : un expert local, un acteur de long cours ou un universitaire. Pour le Retex, vingt-huit entretiens : dix avec les artistes ou les représentants de groupements d'artistes, huit avec les organisateurs d'ateliers et dix avec des tiers choisis au cours du projet.",
+      "Les journées d'entretiens sont regroupées par bassin océanique pour tenir les fuseaux horaires ; les collaborateurs de Metis peuvent s'y joindre, éventuellement depuis une salle de conférence de l'AFD."
+     ],
+     "fuseaux": [
+      [
+       "Antilles, Guyane, Saint-Pierre-et-Miquelon",
+       "UTC-4 / -3",
+       "12 h - 20 h"
+      ],
+      [
+       "Océan Indien (La Réunion, Mayotte)",
+       "UTC+4 / +3",
+       "8 h - 15 h"
+      ],
+      [
+       "Nouvelle-Calédonie",
+       "UTC+11",
+       "8 h - 9 h"
+      ],
+      [
+       "Polynésie française",
+       "UTC-10",
+       "19 h - 20 h"
+      ]
      ]
     }
    ]
@@ -3011,9 +3054,21 @@ window.SITE = {
    "mission": {
     "titre": "Mission et méthodologie",
     "lunes": [
-     { "id": "brique1", "kicker": "Brique 1", "titre": "Diagnostic" },
-     { "id": "brique2", "kicker": "Brique 2", "titre": "Retex et reco" },
-     { "id": "brique3", "kicker": "Brique 3", "titre": "Restituer" }
+     {
+      "id": "brique1",
+      "kicker": "Brique 1",
+      "titre": "Diagnostic"
+     },
+     {
+      "id": "brique2",
+      "kicker": "Brique 2",
+      "titre": "Retex et reco"
+     },
+     {
+      "id": "brique3",
+      "kicker": "Brique 3",
+      "titre": "Restituer"
+     }
     ]
    },
    "team": {

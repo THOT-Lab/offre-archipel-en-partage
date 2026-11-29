@@ -209,7 +209,7 @@
      Un nœud (ou un bout du trait) qui y entre, dans le disque de la rosace, s'estompe PROGRESSIVEMENT (opacité continue de la profondeur,
      sur ~25° de rotation) : aucune coupure nette. Rosace = lignes croisées {8/3}, sans circonférence. Bourses inchangées (arcs extérieurs, néon lent). */
   S.arch3d = function (cv) {
-    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2), t0 = performance.now();
+    var ctx = cv.getContext('2d'), W = 0, H = 0, DPR = A.dpr(), t0 = performance.now();
     var gold = '242,196,109', cyan = '95,225,217', turn = Math.PI * 2, RING = 10, AT = 8, ALPHA_C = .42;
     var BOURSES = [{ a: 1, b: 2, apex: 1.22 }, { a: 6, b: 9, apex: 1.22 }];
     function size() {

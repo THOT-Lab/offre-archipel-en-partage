@@ -33,7 +33,7 @@
     window.addEventListener('resize', function () { if (running) size(); });
   }
   function size() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+    DPR = A.dpr(); W = window.innerWidth; H = window.innerHeight;
     cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   var RAD = Math.PI / 180;

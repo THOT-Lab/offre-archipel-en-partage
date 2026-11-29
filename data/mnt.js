@@ -1,7 +1,7 @@
 /* data/mnt.js — généré par mnt_work/mnt.py */
 window.MNT = {
  "guadeloupe": {
-  "src": "assets/img/mnt/guadeloupe.png",
+  "src": "assets/img/mnt/guadeloupe.webp",
   "bounds": {
    "west": -61.9,
    "south": 15.8,
@@ -14,7 +14,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "martinique": {
-  "src": "assets/img/mnt/martinique.png",
+  "src": "assets/img/mnt/martinique.webp",
   "bounds": {
    "west": -61.25,
    "south": 14.35,
@@ -27,7 +27,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "saint-martin": {
-  "src": "assets/img/mnt/saint-martin.png",
+  "src": "assets/img/mnt/saint-martin.webp",
   "bounds": {
    "west": -63.2,
    "south": 17.98,
@@ -40,7 +40,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "guyane": {
-  "src": "assets/img/mnt/guyane.png",
+  "src": "assets/img/mnt/guyane.webp",
   "bounds": {
    "west": -54.65,
    "south": 2.08,
@@ -53,7 +53,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "saint-pierre-et-miquelon": {
-  "src": "assets/img/mnt/saint-pierre-et-miquelon.png",
+  "src": "assets/img/mnt/saint-pierre-et-miquelon.webp",
   "bounds": {
    "west": -56.5,
    "south": 46.72,
@@ -66,7 +66,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "mayotte": {
-  "src": "assets/img/mnt/mayotte.png",
+  "src": "assets/img/mnt/mayotte.webp",
   "bounds": {
    "west": 44.95,
    "south": -13.08,
@@ -79,7 +79,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "reunion": {
-  "src": "assets/img/mnt/reunion.png",
+  "src": "assets/img/mnt/reunion.webp",
   "bounds": {
    "west": 55.2,
    "south": -21.42,
@@ -92,7 +92,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "nouvelle-caledonie": {
-  "src": "assets/img/mnt/nouvelle-caledonie.png",
+  "src": "assets/img/mnt/nouvelle-caledonie.webp",
   "bounds": {
    "west": 163.8,
    "south": -22.85,
@@ -105,7 +105,7 @@ window.MNT = {
   "credit": "Relief : AWS Terrain Tiles (Mapzen) d'après SRTM, GMTED, ETOPO1 et autres sources ouvertes"
  },
  "polynesie": {
-  "src": "assets/img/mnt/polynesie.png",
+  "src": "assets/img/mnt/polynesie.webp",
   "bounds": {
    "west": -150.0,
    "south": -17.95,
