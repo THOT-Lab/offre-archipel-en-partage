@@ -1716,6 +1716,9 @@ body.in-intro .fs-btn::before { content: none !important; display: none !importa
 /* === P21 === */
 .beat-title .p21-r { text-align: right !important; margin-left: auto !important; }
 .beat-title .sub-q.p21-r { max-width: 36em !important; }
+.beat-title .big-title.poe { font-size: clamp(28px, 4.15vw, 80px); }
+.beat-title .big-title.poe.p21-r { display: block; }
+.beat-title .by { font-size: clamp(13px, 1.25vw, 18px) !important; }
 .ap-fz { width: 100%; max-width: 40em; margin: 10px 0 4px; border-collapse: collapse; font-size: 12.5px; line-height: 1.35; }
 .ap-fz th { text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); padding: 3px 10px 4px 0; border-bottom: 1px solid rgba(232,192,106,.3); }
 .ap-fz td { padding: 4px 10px 4px 0; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }

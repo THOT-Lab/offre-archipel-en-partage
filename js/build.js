@@ -29,7 +29,7 @@
   /* ----------------------- séquence d'ouverture ------------------------ */
   function intro() {
     var as = chap('art-societe'), pro = chap('prologue');
-    var title = 'Les arts et les sociétés d’Outre-mer', quote = 'Loin des lieux, loin du chœur ? L’archipel planétaire des outre-mer compose un paysage paradoxal. Insulaire et exigu, ses volcans et ses lagons constituent des paysages de démesure. Flottant dans les eaux comme dans l’histoire, il est lointain toujours, mais partout tout le temps. Ses mosaïques culturelles sont les berceaux de créations singulières, empreintes de récits universels et d’histoires intimes, diverses parfois, communes souvent. Outre-mer, témoins et acteurs de l’effroi et de la beauté, quels sont vos arts, qu’est notre société ?', author = 'L. Pacoud', offer = 'Une offre…';
+    var title = 'Les arts et les sociétés d’Outre-mer', quote = 'Loin des lieux, loin du chœur ? L’archipel planétaire des outre-mer compose un paysage paradoxal. Insulaire et exigu, ses volcans et ses lagons constituent des paysages de démesure. Flottant dans les eaux comme dans l’histoire, il est lointain toujours, mais partout tout le temps. Ses mosaïques culturelles sont les berceaux de créations singulières, empreintes de récits universels et d’histoires intimes, diverses parfois, communes souvent. Outre-mer, témoins et acteurs de l’effroi et de la beauté,\nquels sont vos arts, qu’est notre société ?', author = 'L. Pacoud', offer = 'Une offre…';
     var all = window.OEUVRES || [], oe = all.filter(function (o) { return o.sequence !== false; }), n = oe.length;
     var T = A.INTRO_TL = { once: [-1, -.5, .052, .074], offer: [.004, .033], title: [.075, .098, .162, .185], q0: .155, w0: .228, D: .125, arrive: .78, outT: [.775, .795, .835, .855], enter: [.985, .993] };
     T.stride = Math.min(.066, (.55 - T.w0) / Math.max(1, n - 1));
@@ -38,7 +38,7 @@
       '"><span class="once-line" aria-hidden="true">' + letters('Il était une fois…') + '</span><span class="once-offer" aria-hidden="true">' +
       letters(offer) + '</span></h1>', 'center once-sc');
     h += sc(T.title.map(function (x) { return x.toFixed(4); }).join(' '), '<div class="beat-title"><h2 class="big-title poe" aria-label="' +
-      esc(title) + '"><span aria-hidden="true">' + letters(title) + '</span></h2><p class="sub-q">' + esc(quote) + '</p><p class="by">' + esc(author) + '</p></div>', 'beat');
+      esc(title) + '"><span aria-hidden="true">' + letters(title) + '</span></h2><p class="sub-q">' + esc(quote).replace(/\n/g, '<br>') + '</p><p class="by">' + esc(author) + '</p></div>', 'beat');
     var planes = '', allq = A.sp(as, 'citations') || [], camus = allq.filter(function (c) { return /Camus/.test(c.auteur || ''); })[0];
     if (camus) planes += A.quotePlane(camus);
     oe.forEach(function (o) { planes += A.workPlane(o, all.indexOf(o)); });
@@ -136,18 +136,18 @@
   });
 })();
 
-/* P21 : citation d'ouverture alignée en contre, sous le « m » d'Outre-mer */
+/* P21 : titre, citation et signature alignés en contre sur une même ligne, à bonne distance du sommaire de droite */
 (function () {
   function al() {
     var t = document.querySelector('.beat-title .big-title.poe'); if (!t) return;
-    var bt = t.closest('.beat-title'), q = bt.querySelector('.sub-q'), by = bt.querySelector('.by');
+    var bt = t.closest('.beat-title'), q = bt.querySelector('.sub-q'), by = bt.querySelector('.by'), els = [t, q, by];
     var on = innerWidth >= 760;
-    [q, by].forEach(function (e) { if (e) { e.classList.toggle('p21-r', on); e.style.marginRight = ''; } });
+    els.forEach(function (e) { if (e) { e.classList.toggle('p21-r', on); e.style.marginRight = ''; } });
     if (!on) return;
-    var lw = t.querySelectorAll('.lw'), w = lw[lw.length - 1], lts = w && w.querySelectorAll('.lt'); if (!lts || lts.length < 3) return;
-    var m = lts[lts.length - 3], br = bt.getBoundingClientRect(), mr = m.getBoundingClientRect();
-    var sc = br.width / (bt.offsetWidth || 1) || 1, d = Math.max(0, (br.right - mr.right) / sc);
-    [q, by].forEach(function (e) { if (e) e.style.marginRight = d.toFixed(1) + 'px'; });
+    var br = bt.getBoundingClientRect(), sc = br.width / (bt.offsetWidth || 1) || 1;
+    var nav = document.getElementById('chapter-nav'), nl = nav && nav.offsetWidth ? nav.getBoundingClientRect().left : innerWidth * .85;
+    var line = Math.min(nl - 48, innerWidth * .84), d = Math.max(0, (br.right - line) / sc);
+    els.forEach(function (e) { if (e) e.style.marginRight = d.toFixed(1) + 'px'; });
   }
   var tm; function go() { clearTimeout(tm); tm = setTimeout(al, 60); }
   addEventListener('resize', go); addEventListener('load', go);

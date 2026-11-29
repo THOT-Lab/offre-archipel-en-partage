@@ -81,7 +81,8 @@
   };
   Sky.rotate = function (dx, dy) {
     if (!rotationEnabled || mode !== 'scroll') return;
-    if (!freeView) freeView = { lon: cam.lon, lat: cam.lat };
+    /* P21 : chaque nouvelle prise repart de la vue courante et coupe le ressort de retour encore actif (sinon la 2e prise est molle et dérive) */
+    if (!freeView || !freeView.held) { freeView = { lon: cam.lon, lat: cam.lat }; springOn = false; pf = null; vel.lon = vel.lat = 0; }
     freeView.t = performance.now(); freeView.held = true; spinRamp = 0;
     var degrees = 1 / (Math.max(64, proj.scale()) * RAD);
     freeView.lon = (freeView.lon - dx * degrees) % 360;
@@ -111,7 +112,7 @@
     if (first) { ob.cur = i; ob.prev = -1; ob.in0 = now; ob.t0 = now; ob.out0 = 0; }
     else if (i !== ob.cur) { ob.prev = ob.cur; ob.cur = i; ob.t0 = now; }
   };
-  Sky.dbg = {};
+  Sky.dbg = { cam: function () { return { lon: cam.lon, lat: cam.lat, spring: springOn, free: !!freeView }; } };
   /* diagnostic (QA) : écart écran entre l'extrémité tracée de chaque arc et son nœud */
   Sky.dbg.gaps = function (idx) {
     var out = [], n = nodes.length;
@@ -696,7 +697,7 @@
     spinRamp += (1 - spinRamp) * (1 - Math.exp(-dt * 2.6));
     if (mode === 'hold') { if (cam.spin > .01 && !A.reduced) { cam.lon += dt * SPIN_RATE * cam.spin * spinK() * spinRamp; if (cam.lon > 180) cam.lon -= 360; } return; }
     var t2 = exploreTarget();
-    if (springOn && !A.reduced) { springStep(t2, dt); return; }
+    if (springOn && !A.reduced && !(freeView && freeView.held)) { springStep(t2, dt); return; }
     var rate = A.reduced ? 20 : (rotationEnabled && freeView && !territoryView ? 12 : 5.5);
     var a = 1 - Math.exp(-dt * rate), spin = A.reduced || t2 !== target ? 0 : cam.spin;
     for (var i = 0; i < KEYS.length; i++) {
