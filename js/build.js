@@ -95,7 +95,7 @@
   function organisation() {
     var h = sc('-1 -.5 9 10', '<button type="button" class="org-bub" data-org-open aria-haspopup="dialog" tabindex="-1" aria-label="Ouvrir Organisation de la mission"><i class="pt" aria-hidden="true"></i><span class="org-bub-in">Organisation de la mission</span></button>', 'org-sc') +
       sc('-1 -.5 9 10', '<div class="scroll-hint org-hint" aria-hidden="true"><span>Conclure</span><i></i></div>', 'org-hintsc');
-    return track('team', 390, h, 'team');
+    return track('team', 480, h, 'team');   /* P21 : 390 -> 480 vh, palier de la bulle allongé */
   }
   A.orgModal = function () {
     var c = PC().team;

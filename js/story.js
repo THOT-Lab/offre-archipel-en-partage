@@ -12,7 +12,7 @@
   }), [
     { id: 'outre', label: parcours.outre.titre, short: 'Outre-mer', landing: mapLanding },
     { id: 'mission', label: parcours.mission.titre, short: 'Mission', landing: .245 },
-    { id: 'team', label: parcours.team.titre, landing: .8 },
+    { id: 'team', label: parcours.team.titre, landing: .66 },
     { id: 'epilogue', label: 'Conclusion', landing: .975 }
   ]);
 
@@ -85,7 +85,7 @@
     seg('#ch-mission .stage-track', mk);
     /* P8 : on remonte au-dessus de la planète (vue d'ensemble centrée), puis elle glisse vers la gauche et devient la planète d'Organisation */
     /* P16 : une seule chaîne continue, étalée sur ~170 vh de défilement : on s'éloigne de la planète, qui revient au centre, puis glisse à gauche et devient celle d'Organisation */
-    var teamKeys = [{ p: 0, s: S.missionLast }, { p: .234, s: X.teamRise }, { p: .51, s: X.team }]; teamKeys.flow = true;
+    var teamKeys = [{ p: 0, s: S.missionLast }, { p: .19, s: X.teamRise }, { p: .414, s: X.team }]; teamKeys.flow = true;
     seg('#ch-team .stage-track', teamKeys);
     /* P17-V6 : piste allongée (6,6 unités), la Terre s'éloigne lentement (easing doux), puis plus rien : le défilement s'arrête avec le contact */
     seg('#ch-epilogue .stage-track', [{ p: 0, s: X.team }, { p: .36, s: X.epi1 }, { p: .76, s: X.epi2 }, { p: 1, s: X.epi2 }]);   /* P18-V2, P19 : éloignement plus lent */
@@ -232,12 +232,12 @@
     if (!orgBtn) { orgBtn = A.q('.org-bub'); orgHint = A.q('.org-hint'); }
     if (!orgBtn) return;
     var E = Sky.earthRect(), mob = vw < 760, p = s.p;
-    if (p >= .52 && !orgOn) { orgOn = true; orgBtn.classList.add('on'); }
-    else if (p < .48 && orgOn) { orgOn = false; orgBtn.classList.remove('on'); }
-    /* P18-V1 : piste de 390 vh ; palier visible de p .52 à .88 (≈ 100 vh), puis fondu seulement quand on file vers la conclusion */
-    var f = 1 - A.smooth(A.clamp((p - .88) / .1, 0, 1)), live = orgOn && f > .7 && !orgOpenNow;
+    if (p >= .4225 && !orgOn) { orgOn = true; orgBtn.classList.add('on'); }
+    else if (p < .39 && orgOn) { orgOn = false; orgBtn.classList.remove('on'); }
+    /* P21 : piste de 480 vh (au lieu de 390) ; même entrée en vh, palier visible de p .42 à .90 (≈ 230 vh au lieu de 140), puis fondu seulement quand on file vers la conclusion */
+    var f = 1 - A.smooth(A.clamp((p - .9025) / .08, 0, 1)), live = orgOn && f > .7 && !orgOpenNow;
     orgBtn.style.setProperty('--f', f.toFixed(3));
-    if (orgHint) orgHint.style.opacity = orgOn ? (f * A.smooth(A.clamp((p - .52) / .02, 0, 1))).toFixed(3) : 0;
+    if (orgHint) orgHint.style.opacity = orgOn ? (f * A.smooth(A.clamp((p - .4225) / .016, 0, 1))).toFixed(3) : 0;
     orgBtn.style.left = (mob ? vw / 2 : Math.min(E.cx + E.r + 198, vw - 330)).toFixed(1) + 'px';
     orgBtn.style.top = (mob ? E.cy + E.r + 40 : E.cy).toFixed(1) + 'px';
     orgBtn.classList.toggle('live', live);
